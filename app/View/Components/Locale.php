@@ -18,9 +18,7 @@ class Locale extends Component
         $this->lang = $lang;
     }
 
-    /**
-     * Restituisce la view del componente.
-     */
+    
     public function render(): View|Closure|string
     {
         return view('components.locale');

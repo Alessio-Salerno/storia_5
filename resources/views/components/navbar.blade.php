@@ -18,16 +18,18 @@
                 </li>
 
                 {{-- LINK TUTTI GLI ARTICOLI --}}
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="{{ route('article.index') }}">Tutti gli articoli</a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{{ route('article.index') }}">
+                            {{ __('ui.allArticles') }}
+                        </a>
+                    </li>
 
                 {{-- DROPDOWN CATEGORIE AGGIORNATO CON ROUTE CORRETTO --}}
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Categorie
-                    </a>
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            {{ __('ui.categories') }}
+                        </a>
                     <ul class="dropdown-menu">
                         {{-- Cicla sulle categorie passate alla vista --}}
                         @foreach ($categories as $category)
@@ -104,11 +106,20 @@
                             Ciao, utente!
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="{{ route('login') }}">Accedi</a></li>
-                            <li>
+                            {{-- LOGIN --}}
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('login') }}">
+                                        {{ __('ui.login') }}
+                                    </a>
+                                </li>                           
+
+                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('register') }}">Registrati</a></li>
+                                {{-- REGISTRATI --}}
+                            <li><a class="dropdown-item" href="{{ route('register') }}">
+                               {{ __('ui.register') }} </a></li>
+
                         </ul>
                     </li>
                 @endauth
